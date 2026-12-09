@@ -140,12 +140,13 @@ function gotData(data) {
     // Loads the pack image
     loadImage(cardData.packUpgrade, (img) => packUpgradeImg = img);
 
-
     // Loads all the flower images
     for (let flower of cardData.flowers) {
         loadImage(flower.image, (img) => flower.img = img);
-    }
 
+        // Loads the flower card back image
+        loadImage(flower.back, (img) => flower.backImg = img);
+    }
 }
 
 /*
