@@ -14,34 +14,34 @@
                 "Common": 0.75,
                 "Rare": 0.2,
                 "Epic": 0.045,
-                "Legendary": 0.00499,
-                "Mythical": 0.00001
+                "Legendary": 0.0047,
+                "Mythical": 0.0003
             }
         },
         {
             "level": 1,
             "name": "Silver",
-            "packCost": 200,
-            "upgradeCost": 1500,
+            "packCost": 100,
+            "upgradeCost": 500,
             "odds": {
                 "Common": 0.45,
                 "Rare": 0.4,
                 "Epic": 0.12,
-                "Legendary": 0.0299,
-                "Mythical": 0.0001
+                "Legendary": 0.0255,
+                "Mythical": 0.0045
             }
         },
         {
             "level": 2,
             "name": "Gold",
-            "packCost": 800,
-            "upgradeCost": 6000,
+            "packCost": 210,
+            "upgradeCost": 1000,
             "odds": {
                 "Common": 0.35,
                 "Rare": 0.3,
                 "Epic": 0.2,
-                "Legendary": 0.149,
-                "Mythical": 0.001
+                "Legendary": 0.143,
+                "Mythical": 0.007
             }
         }
     ],

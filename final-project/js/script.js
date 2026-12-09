@@ -34,7 +34,7 @@ let journalImg;
 let packImg;
 let coinImg;
 let packUpgradeImg;
-let coins = 10000;
+let coins = 100;
 
 let packUpgrade = {
     x: 325,
