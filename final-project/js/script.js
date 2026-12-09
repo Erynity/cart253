@@ -255,9 +255,29 @@ function drawJournal() {
                 textAlign(LEFT, TOP);
                 text("x" + flower.count, flower.x + cardW / 2 + 4, flower.y - cardH / 2);
                 pop();
+
+                // Shows the sell price when hovering a duplicate
+                if (isMouseOverCard(flower)) {
+                    push();
+                    fill('#8B4A6B');
+                    textSize(20);
+                    textAlign(CENTER);
+                    text("Sell +" + flower.sellPrice, flower.x, flower.y + 95);
+                    pop();
+                }
             }
         }
     }
+
+    // Selling hint under the journal
+    push();
+    noStroke();
+    fill('#8B4A6B');
+    textSize(20);
+    textStyle(ITALIC);
+    textAlign(CENTER, CENTER);
+    text("Click a duplicate to sell it", width / 2, 1020);
+    pop();
 }
 
 /*
@@ -401,10 +421,36 @@ function isMouseOverPackUpgrade() {
 }
 
 /**
+* Returns true if the mouse is on a flower card
+*/
+function isMouseOverCard(flower) {
+    return (mouseX > flower.x - 105 / 2 && mouseX < flower.x + 105 / 2 &&
+        mouseY > flower.y - 150 / 2 && mouseY < flower.y + 150 / 2);
+}
+
+/**
+ * Returns true if the mouse is on a card you have more than 1 of (so you can sell it)
+ */
+function isMouseOverDuplicate() {
+    // If cardData didn't load or the flower pop-up is open, stop the function
+    if (!cardData || selectedFlower) {
+        return false;
+    }
+
+    for (let flower of cardData.flowers) {
+        if (isMouseOverCard(flower) && flower.count > 1) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/**
  * Changes the cursor to a hand when hovering an interactive item
  */
 function updateCursor() {
-    if (isMouseOverPack() || isMouseOverPackUpgrade()) {
+    if (isMouseOverPack() || isMouseOverPackUpgrade() || isMouseOverDuplicate()) {
         cursor(HAND);
     } else {
         cursor(ARROW);
@@ -420,7 +466,17 @@ function mousePressed() {
     } else if (isMouseOverPack()) {
         openPack();
     } else {
-        selectedFlower = undefined;
+        if (selectedFlower) {
+            selectedFlower = undefined; // closes the pop-up
+        } else {
+            // Sells a flower if you click on a card that you have more than 1 of
+            for (let flower of cardData.flowers) {
+                if (isMouseOverCard(flower) && flower.count > 1) {
+                    coins += flower.sellPrice; // adds the sell price to total coins
+                    flower.count--; // removes 1 from the count
+                }
+            }
+        }
     }
 }
 
