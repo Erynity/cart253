@@ -65,6 +65,7 @@ let pack = {
  * Creates canvas
  */
 function setup() {
+    currentPackLevel = 0;
     createCanvas(1920, 1080);
 
     // Asks to load data
@@ -165,7 +166,7 @@ function drawHUD() {
     drawCoins();
 
     // Pack Upgrade
-    packLevelUpgrade();
+    drawPackUpgrade();
 }
 
 /**
@@ -179,22 +180,37 @@ function drawCoins() {
 
     push();
     noStroke();
-    fill('#FDF8EE');
+    fill('#ffffff');
     textSize(32);
     text(coins, 90, 50);
     pop();
 }
 
 /**
- * Pack level augment
+ * Displays pack upgrade button
  */
-function packLevelUpgrade() {
+function drawPackUpgrade() {
     if (packUpgradeImg) {
         image(packUpgradeImg, packUpgrade.x, packUpgrade.y, packUpgrade.w, packUpgrade.h);
     }
-    // If pack level is not yet the max level (aka 2) then you can keep increasing.
-    if (currentPackLevel < level.length - 1) {
+}
+
+/**
+ * Upgrades the pack if the player can afford the next level
+ */
+function upgradePack() {
+    if (currentPackLevel >= level.length - 1) {
+        console.log("Pack is already at max level");
+        return;
+    }
+
+    let nextLevel = level[currentPackLevel + 1];
+    if (coins >= nextLevel.upgradeCost) {
+        coins -= nextLevel.upgradeCost;
         currentPackLevel++;
+        console.log("Upgraded to " + level[currentPackLevel].name);
+    } else {
+        console.log("Not enough coins to upgrade");
     }
 }
 
@@ -346,7 +362,9 @@ function updateCursor() {
  * Mouse click actions
  */
 function mousePressed() {
-    if (isMouseOverPack()) {
+    if (isMouseOverPackUpgrade()) {
+        upgradePack();
+    } else if (isMouseOverPack()) {
         openPack();
     } else {
         selectedFlower = undefined;

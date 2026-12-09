@@ -14,8 +14,8 @@
                 "Common": 0.75,
                 "Rare": 0.2,
                 "Epic": 0.045,
-                "Legendary": 0.004,
-                "Mythical": 0.001
+                "Legendary": 0.00499,
+                "Mythical": 0.00001
             }
         },
         {
@@ -27,8 +27,8 @@
                 "Common": 0.45,
                 "Rare": 0.4,
                 "Epic": 0.12,
-                "Legendary": 0.02,
-                "Mythical": 0.01
+                "Legendary": 0.0299,
+                "Mythical": 0.0001
             }
         },
         {
@@ -37,11 +37,11 @@
             "packCost": 800,
             "upgradeCost": 6000,
             "odds": {
-                "Common": 0,
-                "Rare": 0.2,
-                "Epic": 0.4,
-                "Legendary": 0.3,
-                "Mythical": 0.1
+                "Common": 0.35,
+                "Rare": 0.3,
+                "Epic": 0.2,
+                "Legendary": 0.149,
+                "Mythical": 0.001
             }
         }
     ],
