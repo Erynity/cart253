@@ -3,6 +3,7 @@
     "packImage": "assets/images/seed-pack.png",
     "journalImage": "assets/images/journal-blank.png",
     "coinImage": "assets/images/coin.png",
+    "packUpgrade": "assets/images/seed-pack-upgrade.png",
     "luckLevels": [
         {
             "level": 0,

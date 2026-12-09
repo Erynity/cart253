@@ -33,11 +33,20 @@ let cardData;
 let journalImg;
 let packImg;
 let coinImg;
-let coins = 100;
+let packUpgradeImg;
+let coins = 10000;
+
+let packUpgrade = {
+    x: 325,
+    y: 40,
+    w: 264,
+    h: 352
+};
 
 let currentPackLevel = 0;
-
 let level;
+
+let selectedFlower;
 
 // Pack position and size
 let pack = {
@@ -82,10 +91,14 @@ function draw() {
         image(journalImg, width / 2, height / 2, journalImg.width * 0.70, journalImg.height * 0.70);
     }
 
+    // Shows selected flower when pack is opened
+    displaySelectedFlower();
+
     // Displays pack image
     if (packImg) {
         image(packImg, pack.x, pack.y, pack.w, pack.h);
     }
+
 
     // Add top HUD bar
     drawHUD();
@@ -107,7 +120,7 @@ function gotData(data) {
     // Puts the loaded data from loadJSON into data. Then it's put inside cardData var.
     cardData = data;
 
-    // Declaring each levels to a path from JSON
+    // Declaring each level to a path from JSON
     level = [
         cardData.luckLevels[0],
         cardData.luckLevels[1],
@@ -123,6 +136,10 @@ function gotData(data) {
     // Loads the pack image
     loadImage(cardData.packImage, (img) => packImg = img);
 
+    // Loads the pack image
+    loadImage(cardData.packUpgrade, (img) => packUpgradeImg = img);
+
+
     // Loads all the flower images
     for (let flower of cardData.flowers) {
         loadImage(flower.image, (img) => flower.img = img);
@@ -130,6 +147,9 @@ function gotData(data) {
 
 }
 
+/*
+ * ==================== HUD ====================
+ */
 
 /**
  * Top HUD
@@ -143,6 +163,9 @@ function drawHUD() {
 
     // Coins Counter
     drawCoins();
+
+    // Pack Upgrade
+    packLevelUpgrade();
 }
 
 /**
@@ -161,6 +184,23 @@ function drawCoins() {
     text(coins, 90, 50);
     pop();
 }
+
+/**
+ * Pack level augment
+ */
+function packLevelUpgrade() {
+    if (packUpgradeImg) {
+        image(packUpgradeImg, packUpgrade.x, packUpgrade.y, packUpgrade.w, packUpgrade.h);
+    }
+    // If pack level is not yet the max level (aka 2) then you can keep increasing.
+    if (currentPackLevel < level.length - 1) {
+        currentPackLevel++;
+    }
+}
+
+/*
+ * ==================== PACK OPENING ====================
+ */
 
 /**
  * Opens pack
@@ -184,27 +224,27 @@ function openPack() {
                 console.log(roll);
 
                 if (roll < level[currentPackLevel].odds.Common) { // If rolled number is less than the Common odds
-                    let selectedFlower = getRandomFlower("Common"); // Run the function getRandomFlower that randomly picks a common flower
+                    selectedFlower = getRandomFlower("Common"); // Run the function getRandomFlower that randomly picks a common flower
                     console.log("Rarity: Common");
                     console.log("Rolled: " + selectedFlower.name); // Displays it in consol just in case/to debug
                 }
                 else if (roll < level[currentPackLevel].odds.Common + level[currentPackLevel].odds.Rare) { // If previous didn't work and the roll is less than the Rare threshold
-                    let selectedFlower = getRandomFlower("Rare"); // Run the function getRandomFlower that randomly picks a Rare flower
+                    selectedFlower = getRandomFlower("Rare"); // Run the function getRandomFlower that randomly picks a Rare flower
                     console.log("Rarity: Rare");
                     console.log("Rolled: " + selectedFlower.name); // Displays it in consol just in case/to debug
                 }
                 else if (roll < level[currentPackLevel].odds.Common + level[currentPackLevel].odds.Rare + level[currentPackLevel].odds.Epic) { // If previous didn't work and the roll is less than the Epic threshold
-                    let selectedFlower = getRandomFlower("Epic"); // Run the function getRandomFlower that randomly picks a Epic flower
+                    selectedFlower = getRandomFlower("Epic"); // Run the function getRandomFlower that randomly picks a Epic flower
                     console.log("Rarity: Epic");
                     console.log("Rolled: " + selectedFlower.name); // Displays it in consol just in case/to debug
                 }
                 else if (roll < level[currentPackLevel].odds.Common + level[currentPackLevel].odds.Rare + level[currentPackLevel].odds.Epic + level[currentPackLevel].odds.Legendary) { // If previous didn't work and the roll is less than the Legendary threshold
-                    let selectedFlower = getRandomFlower("Legendary"); // Run the function getRandomFlower that randomly picks a Legendary flower
+                    selectedFlower = getRandomFlower("Legendary"); // Run the function getRandomFlower that randomly picks a Legendary flower
                     console.log("Rarity: Legendary");
                     console.log("Rolled: " + selectedFlower.name); // Displays it in consol just in case/to debug
                 }
                 else {
-                    let selectedFlower = getRandomFlower("Mythical"); // Run the function getRandomFlower that randomly picks a Mythical flower
+                    selectedFlower = getRandomFlower("Mythical"); // Run the function getRandomFlower that randomly picks a Mythical flower
                     console.log("Rarity: Mythical");
                     console.log("Rolled: " + selectedFlower.name); // Displays it in consol just in case/to debug
                 }
@@ -213,6 +253,28 @@ function openPack() {
                 console.log("Not enough coins");
             }
         }
+    }
+}
+
+/**
+ * Selected Flower shows up
+ */
+function displaySelectedFlower() {
+    if (selectedFlower && selectedFlower.img) {
+
+        push();
+        fill('#000000CC');
+        rect(0, 0, 1920, 1080);
+        pop();
+
+        image(
+            selectedFlower.img,
+            width / 2,
+            height / 2,
+            selectedFlower.img.width * 0.25,
+            selectedFlower.img.height * 0.25
+        );
+
     }
 }
 
@@ -241,19 +303,39 @@ function getRandomFlower(rarity) {
     return cardData.flowers[randomCard];
 }
 
+/*
+ * ==================== INTERACTIONS EVENTS ====================
+ */
+
 /**
  * Returns true if the mouse is inside the pack's rectangle
  */
 function isMouseOverPack() {
+    if (!packImg) {
+        return false;
+    }
+
     return (mouseX > pack.x - pack.w / 2 && mouseX < pack.x + pack.w / 2 &&
         mouseY > pack.y - pack.h / 2 && mouseY < pack.y + pack.h / 2);
 }
 
 /**
- * Changes the cursor to a hand when hovering the pack
+ * Returns true if the mouse is inside the upgrade's rectangle
+ */
+function isMouseOverPackUpgrade() {
+    if (!packUpgradeImg) {
+        return false;
+    }
+
+    return (mouseX > packUpgrade.x - packUpgrade.w / 2 && mouseX < packUpgrade.x + packUpgrade.w / 2 &&
+        mouseY > packUpgrade.y - packUpgrade.h / 2 && mouseY < packUpgrade.y + packUpgrade.h / 2);
+}
+
+/**
+ * Changes the cursor to a hand when hovering an interactive item
  */
 function updateCursor() {
-    if (isMouseOverPack()) {
+    if (isMouseOverPack() || isMouseOverPackUpgrade()) {
         cursor(HAND);
     } else {
         cursor(ARROW);
@@ -264,6 +346,10 @@ function updateCursor() {
  * Mouse click actions
  */
 function mousePressed() {
-    openPack();
+    if (isMouseOverPack()) {
+        openPack();
+    } else {
+        selectedFlower = undefined;
+    }
 }
 
