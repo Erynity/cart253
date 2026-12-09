@@ -266,6 +266,13 @@ function openPack() {
                     console.log("Rolled: " + selectedFlower.name); // Displays it in consol just in case/to debug
                 }
 
+                // If flower
+                if (selectedFlower.count === undefined) {
+                    selectedFlower.count = 1;
+                } else {
+                    selectedFlower.count++;
+                }
+
             } else { // if not enough money, do nothing
                 console.log("Not enough coins");
             }
