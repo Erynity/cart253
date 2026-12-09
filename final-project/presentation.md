@@ -1,8 +1,8 @@
 # 🌸 Flower Gambling
 ### Marie Eryne Yow Chok Nee · CART 253 Final Project
 
-<p align="center"><img src="assets/images/my-game.png" alt="My game" width="55%"></p>
-<p align="center"><img src="assets/images/my-game-pack-opened.png" alt="My game with the pack opened" width="55%"></p>
+![Seed garden mockup](assets/images/my-game.png)
+![Seed garden mockup 2](assets/images/my-game-pack-opened.png)
 
 ▶️ [**Play it**](https://erynity.github.io/cart253/final-project/) · 💻 [**Code**](https://github.com/Erynity/cart253/tree/main/final-project)
 
@@ -155,7 +155,7 @@ It takes the rarity from the roll and picks a random card number in that rarity'
 
 📖 **Collecting:** you want every flower
 
-🌸 **Rarity:** Valley Lily is the one everyone chases
+🌸 **Rarity:** Valley Lily is the rarest one that everyone wants
 
 ➡️ *"Just one more pack"*
 
