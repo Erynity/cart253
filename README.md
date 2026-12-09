@@ -6,6 +6,7 @@ This website is a collection of my personal work for the **CART 253** course.
 ## Useful Links
 - [My GitHub Pages](https://erynity.github.io/cart253/)
 - [Reflective Journal](journal.md)
+- [Final Project](/final-project/index.html)
 
 ## My Challenges
 - [x] [Hello, World! Challenge](https://github.com/Erynity/cart253)
