@@ -87,10 +87,8 @@ function draw() {
     // Background color
     background('honeydew');
 
-    // Displays journal base image
-    if (journalImg) {
-        image(journalImg, width / 2, height / 2, journalImg.width * 0.70, journalImg.height * 0.70);
-    }
+    // Draws the journal
+    drawJournal();
 
     // Shows selected flower when pack is opened
     displaySelectedFlower();
@@ -212,6 +210,53 @@ function upgradePack() {
         console.log("Upgraded to " + level[currentPackLevel].name);
     } else {
         console.log("Not enough coins to upgrade");
+    }
+}
+
+/*
+ * ==================== JOURNAL ====================
+ */
+
+/**
+ * Draws the journal and the stuff in it
+ */
+function drawJournal() {
+    // If cardData didn't load, stop the function
+    if (!cardData) {
+        return;
+    }
+
+    // Displays journal base image
+    if (journalImg) {
+        image(journalImg, width / 2, height / 2, journalImg.width * 0.70, journalImg.height * 0.70);
+    }
+
+    // Card size in the journal
+    let cardW = 105;
+    let cardH = 150;
+
+    // Displays back card images
+    for (let flower of cardData.flowers) {
+        if (flower.backImg) {
+            image(flower.backImg, flower.x, flower.y, cardW, cardH);
+        }
+
+        // Displays front card image on top if you have the flower
+        if (flower.count > 0 && flower.img) {
+            image(flower.img, flower.x, flower.y, cardW, cardH);
+
+            // Shows how many copies, outside the top right corner of the card
+            if (flower.count > 1) {
+                push();
+                noStroke();
+                fill('#8B4A6B');
+                textSize(22);
+                textStyle(BOLD);
+                textAlign(LEFT, TOP);
+                text("x" + flower.count, flower.x + cardW / 2 + 4, flower.y - cardH / 2);
+                pop();
+            }
+        }
     }
 }
 
