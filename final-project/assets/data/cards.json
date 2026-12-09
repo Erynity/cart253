@@ -10,6 +10,7 @@
             "name": "Basic",
             "packCost": 50,
             "upgradeCost": 0,
+            "coinInterval": 20,
             "odds": {
                 "Common": 0.75,
                 "Rare": 0.2,
@@ -23,6 +24,7 @@
             "name": "Silver",
             "packCost": 100,
             "upgradeCost": 500,
+            "coinInterval": 12,
             "odds": {
                 "Common": 0.45,
                 "Rare": 0.4,
@@ -36,6 +38,7 @@
             "name": "Gold",
             "packCost": 210,
             "upgradeCost": 1000,
+            "coinInterval": 8,
             "odds": {
                 "Common": 0.35,
                 "Rare": 0.3,

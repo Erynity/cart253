@@ -36,6 +36,13 @@ let coinImg;
 let packUpgradeImg;
 let coins = 100;
 
+// Coin button position and size (click it to get 1 coin)
+let coinButton = {
+    x: 50,
+    y: 40,
+    size: 64,
+};
+
 let packUpgrade = {
     x: 325,
     y: 40,
@@ -104,6 +111,11 @@ function draw() {
 
     // Hand cursor changes
     updateCursor();
+
+    // Gives coin per second, faster when the pack is upgraded (coinInterval is in the JSON)
+    if (level && frameCount % level[currentPackLevel].coinInterval === 0) {
+        coins++;
+    }
 }
 
 /*
@@ -179,9 +191,24 @@ function drawCoins() {
 
     push();
     noStroke();
+    textAlign(LEFT, CENTER);
+
+    // Coins amount
+    let textX = coinButton.x + coinButton.size / 2 + 12;
     fill('#ffffff');
     textSize(32);
-    text(coins, 90, 50);
+    textStyle(BOLD);
+    text(coins, textX, coinButton.y);
+    textX += textWidth(coins) + 12; // moves with the coins number so it doesnt overlap
+
+    // Coins per second, right after the coin count (only once the JSON is loaded)
+    textStyle(NORMAL);
+    if (level) {
+        let coinsPerSecond = 60 / level[currentPackLevel].coinInterval; // ex: 60 / 20 = 3 coins per second
+        fill('#FFFFFFB3');
+        textSize(20);
+        text("+" + coinsPerSecond + "/s", textX, coinButton.y + 2);
+    }
     pop();
 }
 
