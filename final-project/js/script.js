@@ -41,6 +41,8 @@ let coinButton = {
     x: 50,
     y: 40,
     size: 64,
+    hitSize: 70, // a bit bigger than the image so it's easier to click
+    clickTimer: 0 // makes the coin shrink for a few frames when clicked
 };
 
 let packUpgrade = {
@@ -184,9 +186,14 @@ function drawHUD() {
  * Coins Counter UI
  */
 function drawCoins() {
-    // Loads coin image
+    // Displays coin image (a bit smaller for a few frames after a click)
     if (coinImg) {
-        image(coinImg, 50, 40, coinImg.width * 0.25, coinImg.height * 0.25);
+        let coinSize = coinButton.size;
+        if (coinButton.clickTimer > 0) {
+            coinSize = coinButton.size * 0.85;
+            coinButton.clickTimer--;
+        }
+        image(coinImg, coinButton.x, coinButton.y, coinSize, coinSize);
     }
 
     push();
@@ -208,7 +215,14 @@ function drawCoins() {
         fill('#FFFFFFB3');
         textSize(20);
         text("+" + coinsPerSecond + "/s", textX, coinButton.y + 2);
+        textX += textWidth("+" + coinsPerSecond + "/s") + 24;
     }
+
+    // Hint so the user knows they can click the coin
+    fill('#FFFFFFB3');
+    textSize(18);
+    textStyle(ITALIC);
+    text("← click the coin for +1!", textX, coinButton.y + 2);
     pop();
 }
 
@@ -448,6 +462,18 @@ function isMouseOverPackUpgrade() {
 }
 
 /**
+ * Returns true if the mouse is on the coin
+ */
+function isMouseOverCoin() {
+    if (!coinImg) {
+        return false;
+    }
+
+    return (mouseX > coinButton.x - coinButton.hitSize / 2 && mouseX < coinButton.x + coinButton.hitSize / 2 &&
+        mouseY > coinButton.y - coinButton.hitSize / 2 && mouseY < coinButton.y + coinButton.hitSize / 2);
+}
+
+/**
 * Returns true if the mouse is on a flower card
 */
 function isMouseOverCard(flower) {
@@ -477,7 +503,7 @@ function isMouseOverDuplicate() {
  * Changes the cursor to a hand when hovering an interactive item
  */
 function updateCursor() {
-    if (isMouseOverPack() || isMouseOverPackUpgrade() || isMouseOverDuplicate()) {
+    if (isMouseOverPack() || isMouseOverPackUpgrade() || isMouseOverCoin() || isMouseOverDuplicate()) {
         cursor(HAND);
     } else {
         cursor(ARROW);
@@ -492,6 +518,9 @@ function mousePressed() {
         upgradePack();
     } else if (isMouseOverPack()) {
         openPack();
+    } else if (isMouseOverCoin()) {
+        coins++; // gives 1 coin per click
+        coinButton.clickTimer = 6; // coin shrinks for 6 frames
     } else {
         if (selectedFlower) {
             selectedFlower = undefined; // closes the pop-up
