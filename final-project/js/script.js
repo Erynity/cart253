@@ -35,6 +35,10 @@ let packImg;
 let coinImg;
 let coins = 100;
 
+let currentPackLevel = 0;
+
+let level;
+
 // Pack position and size
 let pack = {
     x: 1850,
@@ -86,6 +90,8 @@ function draw() {
     // Add top HUD bar
     drawHUD();
 
+    // Hand cursor changes
+    updateCursor();
 }
 
 /*
@@ -100,6 +106,13 @@ function draw() {
 function gotData(data) {
     // Puts the loaded data from loadJSON into data. Then it's put inside cardData var.
     cardData = data;
+
+    // Declaring each levels to a path from JSON
+    level = [
+        cardData.luckLevels[0],
+        cardData.luckLevels[1],
+        cardData.luckLevels[2]
+    ];
 
     // Loads the coin image
     loadImage(cardData.coinImage, (img) => coinImg = img);
@@ -117,6 +130,7 @@ function gotData(data) {
 
 }
 
+
 /**
  * Top HUD
  */
@@ -129,8 +143,6 @@ function drawHUD() {
 
     // Coins Counter
     drawCoins();
-
-
 }
 
 /**
@@ -148,5 +160,110 @@ function drawCoins() {
     textSize(32);
     text(coins, 90, 50);
     pop();
+}
+
+/**
+ * Opens pack
+ */
+function openPack() {
+    // If packImg didn't load, stop the function
+    if (!packImg) {
+        return;
+    } else {
+        // Only open if the click is on the pack
+        if (isMouseOverPack()) {
+            console.log("Pack clicked!");
+
+            // 1. Checks if user has enough money
+            if (coins >= level[currentPackLevel].packCost) {
+                coins -= level[currentPackLevel].packCost; // if true then remove the cost from total coins according to the pack level
+                console.log("Pack opened");
+
+                // 2. Roll a random number that will represent the rarity
+                let roll = random();
+                console.log(roll);
+
+                if (roll < level[currentPackLevel].odds.Common) { // If rolled number is less than the Common odds
+                    let selectedFlower = getRandomFlower("Common"); // Run the function getRandomFlower that randomly picks a common flower
+                    console.log("Rarity: Common");
+                    console.log("Rolled: " + selectedFlower.name); // Displays it in consol just in case/to debug
+                }
+                else if (roll < level[currentPackLevel].odds.Common + level[currentPackLevel].odds.Rare) { // If previous didn't work and the roll is less than the Rare threshold
+                    let selectedFlower = getRandomFlower("Rare"); // Run the function getRandomFlower that randomly picks a Rare flower
+                    console.log("Rarity: Rare");
+                    console.log("Rolled: " + selectedFlower.name); // Displays it in consol just in case/to debug
+                }
+                else if (roll < level[currentPackLevel].odds.Common + level[currentPackLevel].odds.Rare + level[currentPackLevel].odds.Epic) { // If previous didn't work and the roll is less than the Epic threshold
+                    let selectedFlower = getRandomFlower("Epic"); // Run the function getRandomFlower that randomly picks a Epic flower
+                    console.log("Rarity: Epic");
+                    console.log("Rolled: " + selectedFlower.name); // Displays it in consol just in case/to debug
+                }
+                else if (roll < level[currentPackLevel].odds.Common + level[currentPackLevel].odds.Rare + level[currentPackLevel].odds.Epic + level[currentPackLevel].odds.Legendary) { // If previous didn't work and the roll is less than the Legendary threshold
+                    let selectedFlower = getRandomFlower("Legendary"); // Run the function getRandomFlower that randomly picks a Legendary flower
+                    console.log("Rarity: Legendary");
+                    console.log("Rolled: " + selectedFlower.name); // Displays it in consol just in case/to debug
+                }
+                else {
+                    let selectedFlower = getRandomFlower("Mythical"); // Run the function getRandomFlower that randomly picks a Mythical flower
+                    console.log("Rarity: Mythical");
+                    console.log("Rolled: " + selectedFlower.name); // Displays it in consol just in case/to debug
+                }
+
+            } else { // if not enough money, do nothing
+                console.log("Not enough coins");
+            }
+        }
+    }
+}
+
+/**
+ * Get random flower base on the rarity
+ */
+function getRandomFlower(rarity) {
+    let randomCard;
+
+    if (rarity == "Common") {
+        randomCard = floor(random(0, 6));
+    }
+    else if (rarity == "Rare") {
+        randomCard = floor(random(6, 9));
+    }
+    else if (rarity == "Epic") {
+        randomCard = floor(random(9, 12));
+    }
+    else if (rarity == "Legendary") {
+        randomCard = floor(random(12, 14));
+    }
+    else if (rarity == "Mythical") {
+        randomCard = floor(random(14, 15));
+    }
+
+    return cardData.flowers[randomCard];
+}
+
+/**
+ * Returns true if the mouse is inside the pack's rectangle
+ */
+function isMouseOverPack() {
+    return (mouseX > pack.x - pack.w / 2 && mouseX < pack.x + pack.w / 2 &&
+        mouseY > pack.y - pack.h / 2 && mouseY < pack.y + pack.h / 2);
+}
+
+/**
+ * Changes the cursor to a hand when hovering the pack
+ */
+function updateCursor() {
+    if (isMouseOverPack()) {
+        cursor(HAND);
+    } else {
+        cursor(ARROW);
+    }
+}
+
+/**
+ * Mouse click actions
+ */
+function mousePressed() {
+    openPack();
 }
 
