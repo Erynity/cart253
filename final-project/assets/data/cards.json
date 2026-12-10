@@ -12,11 +12,11 @@
             "upgradeCost": 0,
             "coinInterval": 20,
             "odds": {
-                "Common": 0.75,
-                "Rare": 0.2,
-                "Epic": 0.045,
-                "Legendary": 0.0047,
-                "Mythical": 0.0003
+                "Common": 0.7,
+                "Rare": 0.22,
+                "Epic": 0.06,
+                "Legendary": 0.018,
+                "Mythical": 0.002
             }
         },
         {
@@ -26,11 +26,11 @@
             "upgradeCost": 500,
             "coinInterval": 12,
             "odds": {
-                "Common": 0.45,
-                "Rare": 0.4,
-                "Epic": 0.12,
-                "Legendary": 0.0255,
-                "Mythical": 0.0045
+                "Common": 0.5,
+                "Rare": 0.3,
+                "Epic": 0.14,
+                "Legendary": 0.05,
+                "Mythical": 0.01
             }
         },
         {
@@ -42,9 +42,9 @@
             "odds": {
                 "Common": 0.35,
                 "Rare": 0.3,
-                "Epic": 0.2,
-                "Legendary": 0.143,
-                "Mythical": 0.007
+                "Epic": 0.22,
+                "Legendary": 0.11,
+                "Mythical": 0.02
             }
         }
     ],

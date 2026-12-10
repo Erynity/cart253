@@ -72,9 +72,13 @@ let winBox = {
     h: 300
 };
 
+// Pack level you are at (0 = Basic)
 let currentPackLevel = 0;
+
+// Holds all the luck levels from JSON
 let level;
 
+// The flower you got from the pack
 let selectedFlower;
 
 // Pack position and size
@@ -128,7 +132,6 @@ function draw() {
         drawPackCost();
     }
 
-
     // Add top HUD bar
     drawHUD();
 
@@ -178,7 +181,7 @@ function gotData(data) {
     // Loads the pack image
     loadImage(cardData.packImage, (img) => packImg = img);
 
-    // Loads the pack image
+    // Loads the pack upgrade image
     loadImage(cardData.packUpgrade, (img) => packUpgradeImg = img);
 
     // Loads all the flower images
@@ -198,6 +201,7 @@ function gotData(data) {
  * Top HUD
  */
 function drawHUD() {
+    // Top bar background
     push();
     noStroke();
     fill('#B87395');
@@ -322,15 +326,17 @@ function drawPackCost() {
  * Upgrades the pack if the player can afford the next level
  */
 function upgradePack() {
+    // If already at max level, stop the function
     if (currentPackLevel >= level.length - 1) {
         console.log("Pack is already at max level");
         return;
     }
 
+    // Checks if user has enough money for the next level
     let nextLevel = level[currentPackLevel + 1];
     if (coins >= nextLevel.upgradeCost) {
-        coins -= nextLevel.upgradeCost;
-        currentPackLevel++;
+        coins -= nextLevel.upgradeCost; // if true then remove the cost from total coins
+        currentPackLevel++; // and go up a level
         console.log("Upgraded to " + level[currentPackLevel].name);
     } else {
         console.log("Not enough coins to upgrade");
@@ -448,7 +454,7 @@ function drawJournal() {
         image(journalImg, width / 2, height / 2, journalImg.width * 0.70, journalImg.height * 0.70);
     }
 
-    // Card size in the journal
+    // Card size in the journal (keeps the 1008x1440 card ratio)
     let cardW = 105;
     let cardH = 150;
 
@@ -572,11 +578,13 @@ function openPack() {
 function displaySelectedFlower() {
     if (selectedFlower && selectedFlower.img) {
 
+        // Dark background behind the card
         push();
         fill('#000000CC');
         rect(0, 0, 1920, 1080);
         pop();
 
+        // Displays the flower card in the middle
         image(
             selectedFlower.img,
             width / 2,
@@ -593,6 +601,8 @@ function displaySelectedFlower() {
  */
 function getRandomFlower(rarity) {
     let randomCard;
+
+    // Picks a random card in the range of that rarity in the flowers list
 
     if (rarity == "Common") {
         randomCard = floor(random(0, 6));
@@ -743,4 +753,3 @@ function mousePressed() {
         }
     }
 }
-
