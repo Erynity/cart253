@@ -6,7 +6,7 @@
 ![Seed garden mockup](assets/images/my-game.png)
 ![Seed garden mockup 2](assets/images/my-game-pack-opened.png)
 
-▶️ [**Play it**](https://erynity.github.io/cart253/final-project/) · 💻 [**Code**](https://github.com/Erynity/cart253/tree/main/final-project)
+▶️ [**Play it**](https://erynity.github.io/cart253/final-project/) · 💻 [**Code**](https://github.com/Erynity/cart253/blob/main/final-project/js/script.js)
 
 ---
 

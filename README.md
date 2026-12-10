@@ -11,7 +11,7 @@ This website is a collection of my personal work for the **CART 253** course.
 ## Flower Card Gambling Game
 
 - [View online](/final-project/index.html)
-- [View code](https://github.com/Erynity/cart253/tree/main/final-project)
+- [View code](https://github.com/Erynity/cart253/blob/main/final-project/js/script.js)
 
 - [Final Project Presentation](/final-project/final-project-presentation.md)
 
