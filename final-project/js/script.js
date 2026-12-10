@@ -56,6 +56,12 @@ let packUpgrade = {
     hitH: 68
 };
 
+// Message that shows for a little bit (ex: "Not enough coins!")
+let message = "";
+let messageTime = 0; // when the message started showing (in milliseconds)
+let messageX = 0; // where the message shows
+let messageY = 0;
+
 let currentPackLevel = 0;
 let level;
 
@@ -115,6 +121,9 @@ function draw() {
 
     // Add top HUD bar
     drawHUD();
+
+    // Shows the "Not enough coins" message
+    drawMessage();
 
     // Hand cursor changes
     updateCursor();
@@ -310,7 +319,46 @@ function upgradePack() {
         console.log("Upgraded to " + level[currentPackLevel].name);
     } else {
         console.log("Not enough coins to upgrade");
+        showMessage("Not enough coins!", packUpgrade.x, 120);
     }
+}
+
+/*
+ * ==================== MESSAGES ====================
+ */
+
+/**
+ * Shows a message on screen for about 1.5 seconds
+ */
+function showMessage(text, x, y) {
+    message = text;
+    messageX = x;
+    messageY = y;
+    messageTime = millis();
+}
+
+/**
+ * Draws the message where showMessage said for 1.5 seconds
+ */
+function drawMessage() {
+    // If 1.5 seconds (1500 milliseconds) passed, stop the function
+    if (millis() - messageTime > 1500) {
+        return;
+    }
+
+    push();
+    noStroke();
+    fill('#8B4A6B');
+    textSize(22);
+    textStyle(BOLD);
+    textAlign(CENTER, CENTER);
+
+    // Keeps the text inside the screen (20px from the edges) if it's too close to a side
+    let halfW = textWidth(message) / 2;
+    let x = constrain(messageX, 20 + halfW, width - 20 - halfW);
+
+    text(message, x, messageY);
+    pop();
 }
 
 /*
@@ -438,8 +486,9 @@ function openPack() {
                     selectedFlower.count++;
                 }
 
-            } else { // if not enough money, do nothing
+            } else { // if not enough money, tell the player
                 console.log("Not enough coins");
+                showMessage("Not enough coins!", pack.x, pack.y - 115);
             }
         }
     }
