@@ -45,11 +45,15 @@ let coinButton = {
     clickTimer: 0 // makes the coin shrink for a few frames when clicked
 };
 
+// Pack upgrade button position and size (on the right side of the top bar)
 let packUpgrade = {
-    x: 325,
-    y: 40,
+    x: 1772,
+    y: 38,
     w: 264,
-    h: 352
+    h: 352,
+    // Clickable size (only the purple button, not the empty space around it in the image)
+    hitW: 235,
+    hitH: 68
 };
 
 let currentPackLevel = 0;
@@ -105,6 +109,7 @@ function draw() {
     // Displays pack image
     if (packImg) {
         image(packImg, pack.x, pack.y, pack.w, pack.h);
+        drawPackCost();
     }
 
 
@@ -233,6 +238,60 @@ function drawPackUpgrade() {
     if (packUpgradeImg) {
         image(packUpgradeImg, packUpgrade.x, packUpgrade.y, packUpgrade.w, packUpgrade.h);
     }
+
+    // If level didn't load, stop the function
+    if (!level) {
+        return;
+    }
+
+    // Upgrade label on 2 lines to the left of the button
+    let title;
+    let cost;
+    if (currentPackLevel >= level.length - 1) {
+        title = level[currentPackLevel].name + " pack"; // if at the last level, shows MAX
+        cost = "MAX";
+    } else {
+        title = "Upgrade to " + level[currentPackLevel + 1].name; // else shows the next level and its cost
+        cost = level[currentPackLevel + 1].upgradeCost + " coins";
+    }
+
+    let labelX = packUpgrade.x - packUpgrade.hitW / 2 - 16;
+
+    push();
+    noStroke();
+    textAlign(RIGHT, CENTER);
+
+    // Top line (level name)
+    fill('#FFFFFFB3');
+    textSize(16);
+    textStyle(ITALIC);
+    text(title, labelX, packUpgrade.y - 13);
+
+    // Bottom line (cost)
+    fill('#ffffff');
+    textSize(24);
+    textStyle(BOLD);
+    text(cost, labelX, packUpgrade.y + 12);
+    pop();
+}
+
+/**
+ * Displays the pack cost right above the pack
+ */
+function drawPackCost() {
+    // If level didn't load, stop the function
+    if (!level) {
+        return;
+    }
+
+    push();
+    noStroke();
+    fill('#8B4A6B');
+    textSize(22);
+    textStyle(BOLD);
+    textAlign(CENTER, BOTTOM);
+    text(level[currentPackLevel].packCost + " coins", pack.x, pack.y - pack.h / 2 - 8);
+    pop();
 }
 
 /**
@@ -457,8 +516,9 @@ function isMouseOverPackUpgrade() {
         return false;
     }
 
-    return (mouseX > packUpgrade.x - packUpgrade.w / 2 && mouseX < packUpgrade.x + packUpgrade.w / 2 &&
-        mouseY > packUpgrade.y - packUpgrade.h / 2 && mouseY < packUpgrade.y + packUpgrade.h / 2);
+    // Uses hitW and hitH so only the purple button is clickable
+    return (mouseX > packUpgrade.x - packUpgrade.hitW / 2 && mouseX < packUpgrade.x + packUpgrade.hitW / 2 &&
+        mouseY > packUpgrade.y - packUpgrade.hitH / 2 && mouseY < packUpgrade.y + packUpgrade.hitH / 2);
 }
 
 /**
