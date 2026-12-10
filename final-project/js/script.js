@@ -62,6 +62,16 @@ let messageTime = 0; // when the message started showing (in milliseconds)
 let messageX = 0; // where the message shows
 let messageY = 0;
 
+// Becomes true when you collected all the flowers
+let collectionComplete = false;
+let winMessageClosed = false;
+
+// Win message box size (it's in the middle of the screen)
+let winBox = {
+    w: 700,
+    h: 300
+};
+
 let currentPackLevel = 0;
 let level;
 
@@ -124,6 +134,11 @@ function draw() {
 
     // Shows the "Not enough coins" message
     drawMessage();
+
+    // Shows the win message on top of everything (even the flower pop-up)
+    if (collectionComplete && !winMessageClosed) {
+        drawWinMessage();
+    }
 
     // Hand cursor changes
     updateCursor();
@@ -361,6 +376,60 @@ function drawMessage() {
     pop();
 }
 
+/**
+ * Checks if every flower has been collected at least once
+ */
+function checkCollection() {
+    for (let flower of cardData.flowers) {
+        // If one flower is missing, stop the function
+        if (!(flower.count > 0)) {
+            return;
+        }
+    }
+
+    collectionComplete = true;
+}
+
+/**
+ * Win message when you collected all the flowers
+ */
+function drawWinMessage() {
+    // Dark background
+    push();
+    noStroke();
+    fill('#000000CC');
+    rect(0, 0, width, height);
+    pop();
+
+    // Message box
+    push();
+    rectMode(CENTER);
+    noStroke();
+    fill('#FDF8EE');
+    rect(width / 2, height / 2, winBox.w, winBox.h, 30);
+    pop();
+
+    push();
+    noStroke();
+    textAlign(CENTER, CENTER);
+
+    // Title
+    fill('#8B4A6B');
+    textSize(56);
+    textStyle(BOLD);
+    text("Collection complete!", width / 2, height / 2 - 70);
+
+    // Subtitle
+    fill('#B87395');
+    textSize(24);
+    textStyle(ITALIC);
+    text("You collected all 15 flowers", width / 2, height / 2 - 5);
+    text("Click the box to keep playing", width / 2, height / 2 + 50);
+    text("or refresh to restart", width / 2, height / 2 + 85);
+    pop();
+}
+
+
 /*
  * ==================== JOURNAL ====================
  */
@@ -486,6 +555,9 @@ function openPack() {
                     selectedFlower.count++;
                 }
 
+                // Checks if you have all the flowers now
+                checkCollection();
+
             } else { // if not enough money, tell the player
                 console.log("Not enough coins");
                 showMessage("Not enough coins!", pack.x, pack.y - 115);
@@ -583,6 +655,14 @@ function isMouseOverCoin() {
 }
 
 /**
+ * Returns true if the mouse is on the win message box
+ */
+function isMouseOverWinBox() {
+    return (mouseX > width / 2 - winBox.w / 2 && mouseX < width / 2 + winBox.w / 2 &&
+        mouseY > height / 2 - winBox.h / 2 && mouseY < height / 2 + winBox.h / 2);
+}
+
+/**
 * Returns true if the mouse is on a flower card
 */
 function isMouseOverCard(flower) {
@@ -612,6 +692,16 @@ function isMouseOverDuplicate() {
  * Changes the cursor to a hand when hovering an interactive item
  */
 function updateCursor() {
+    // If the win message is showing, only the box gets the hand
+    if (collectionComplete && !winMessageClosed) {
+        if (isMouseOverWinBox()) {
+            cursor(HAND);
+        } else {
+            cursor(ARROW);
+        }
+        return;
+    }
+
     if (isMouseOverPack() || isMouseOverPackUpgrade() || isMouseOverCoin() || isMouseOverDuplicate()) {
         cursor(HAND);
     } else {
@@ -623,6 +713,15 @@ function updateCursor() {
  * Mouse click actions
  */
 function mousePressed() {
+    // If the win message is showing, only a click on the box closes it (and the flower pop-up under it)
+    if (collectionComplete && !winMessageClosed) {
+        if (isMouseOverWinBox()) {
+            winMessageClosed = true;
+            selectedFlower = undefined;
+        }
+        return; // clicks outside the box do nothing
+    }
+
     if (isMouseOverPackUpgrade()) {
         upgradePack();
     } else if (isMouseOverPack()) {
