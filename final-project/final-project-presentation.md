@@ -1,3 +1,5 @@
+[<- Back](/README.md)
+
 # 🌸 Flower Gambling
 ### Marie Eryne Yow Chok Nee · CART 253 Final Project
 
@@ -83,7 +85,7 @@ function openPack() {
 
 🎲 Roll 0 to 1 → compare with **added-up odds** → **else if** stops at the first match
 
-Example (Basic pack): roll **0.2** → under **0.75** → 🟢 Common
+Example (Basic pack): roll **0.2** → under **0.7** → 🟢 Common
 
 ---
 
@@ -91,11 +93,11 @@ Example (Basic pack): roll **0.2** → under **0.75** → 🟢 Common
 
 | Rarity | Flowers in my JSON | Basic pack odds |
 |--------|--------------------|-----------------|
-| 🟢 Common | Clover, Daisy, Peony, Poppy, Tulip, Violet | 75% |
-| 🔵 Rare | Bluebell, Forget-me-not, Iris | 20% |
-| 🟣 Epic | Moonflower, Nova, Orchid | 4.5% |
-| 🟡 Legendary | Goldrose, Sunpetal | 0.47% |
-| 🌸 Mythical | Valley Lily | 0.03% |
+| 🟢 Common | Clover, Daisy, Peony, Poppy, Tulip, Violet | 70% |
+| 🔵 Rare | Bluebell, Forget-me-not, Iris | 22% |
+| 🟣 Epic | Moonflower, Nova, Orchid | 6% |
+| 🟡 Legendary | Goldrose, Sunpetal | 1.8% |
+| 🌸 Mythical | Valley Lily | 0.2% |
 
 `getRandomFlower()` → second roll → one flower from `cards.json`
 

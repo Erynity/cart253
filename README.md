@@ -6,13 +6,16 @@ This website is a collection of my personal work for the **CART 253** course.
 ## Useful Links
 - [My GitHub Pages](https://erynity.github.io/cart253/)
 - [Reflective Journal](journal.md)
+- [Final Project Journal](final-project/final-project-journal.md)
 
 ## Flower Card Gambling Game
 
 - [View online](/final-project/index.html)
-- [View code](https://github.com/Erynity/cart253/tree/main/final)
+- [View code](https://github.com/Erynity/cart253/tree/main/final-project)
 
-- [Final Project Presentation](/final-project/presentation.md)
+- [Final Project Presentation](/final-project/final-project-presentation.md)
+
+- [Project README](/final-project/README.md)
 
 
 ![Screenshot of the flower journal](final-project/assets/images/my-game.png)

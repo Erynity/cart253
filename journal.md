@@ -54,3 +54,10 @@ It took me a while to understand how to make it work and I changed my prototypes
 I like that arrays lets me have some kind of presets
 
 ![flower cat](/images/journal-flowercat.png)
+
+
+---
+
+# Final Project Journal
+
+[Read the final project journal](final-project/final-project-journal.md)
